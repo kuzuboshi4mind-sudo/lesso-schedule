@@ -22,7 +22,7 @@ const monthStatus = document.getElementById('month-status');
 const legend = document.getElementById('type-legend');
 
 // アプリの版。更新するたびに変える(設定画面に出して、最新版が表示されているか確かめられるように)
-const APP_VERSION = '生徒の数字は表示中の月で数える(2026-11-25)';
+const APP_VERSION = '月を選んで移動(2026-12-04)';
 document.getElementById('app-version').textContent = `アプリの版:${APP_VERSION}`;
 
 // 表示中の年と月(month は 1〜12)
@@ -192,6 +192,47 @@ thisMonthBtn.addEventListener('click', () => {
   selectedDate = todayKey();
   show();
 });
+
+// ---- 月を選んで移動(2026-12-04)----
+// 上の「📅 月を選ぶ」ボタンか、月の名前(「2026年12月」)をタップすると開く。年を ◀ ▶ で変えて、12か月から選ぶ
+const picker = document.getElementById('month-picker');
+const pickerYear = document.getElementById('mp-year-label');
+const pickerMonths = document.getElementById('mp-months');
+let pickerY = current.year;
+function renderPicker() {
+  const now = thisMonth();
+  pickerYear.textContent = `${pickerY}年`;
+  pickerMonths.innerHTML = Array.from({ length: 12 }, (_, i) => i + 1).map(m => {
+    const cls = ['btn', 'mp-month',
+      pickerY === current.year && m === current.month ? 'is-current' : '',
+      pickerY === now.year && m === now.month ? 'is-today' : ''].filter(Boolean).join(' ');
+    return `<button type="button" class="${cls}" data-month="${m}">${m}月</button>`;
+  }).join('');
+}
+function openPicker() {
+  pickerY = current.year;
+  renderPicker();
+  picker.showModal();
+  picker.querySelector('h2').focus();
+}
+function jumpTo(year, month) {
+  picker.close();
+  clearSelection();
+  current = { year, month };
+  if (viewMode === 'day') selectedDate = defaultDay();   // 1日表示なら、その月の1日(今月なら今日)
+  show();
+}
+document.getElementById('pick-month').addEventListener('click', openPicker);
+title.addEventListener('click', openPicker);
+title.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPicker(); } });
+document.getElementById('mp-prev-year').addEventListener('click', () => { pickerY--; renderPicker(); });
+document.getElementById('mp-next-year').addEventListener('click', () => { pickerY++; renderPicker(); });
+document.getElementById('mp-this-month').addEventListener('click', () => { const t = thisMonth(); selectedDate = todayKey(); jumpTo(t.year, t.month); });
+pickerMonths.addEventListener('click', e => {
+  const btn = e.target.closest('[data-month]');
+  if (btn) jumpTo(pickerY, Number(btn.dataset.month));
+});
+picker.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => picker.close()));
 
 // 「月表示 / 1日表示」の切り替え(スマホ)
 viewToggle.addEventListener('click', () => {

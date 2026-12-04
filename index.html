@@ -40,7 +40,8 @@
   <!-- 上の帯:月の表示と切り替えボタン -->
   <header class="app-header">
     <div class="title-group">
-      <h1 id="month-title" class="month-title">----年--月</h1>
+      <!-- タップで「月を選ぶ」画面(2026-12-04) -->
+      <h1 id="month-title" class="month-title" role="button" tabindex="0" title="タップで月を選んで移動">----年--月</h1>
       <!-- 仮の月かどうか(タップで 確定 ⇔ 仮 を切り替え) -->
       <button type="button" id="month-status" class="month-status" aria-pressed="false" title="タップで「仮」と「確定」を切り替えます">確定</button>
       <!-- その月の集計(タップで詳しく) -->
@@ -52,6 +53,8 @@
       <button type="button" id="prev-month" class="btn" aria-label="前の月">◀<span class="btn-label"> 前月</span></button>
       <button type="button" id="this-month" class="btn btn-primary">今月</button>
       <button type="button" id="next-month" class="btn" aria-label="次の月"><span class="btn-label">次月 </span>▶</button>
+      <!-- 好きな月を選んで移動(2026-12-04。スマホでは月の名前をタップ) -->
+      <button type="button" id="pick-month" class="btn pick-month-btn" aria-label="月を選んで移動">📅<span class="btn-label"> 月を選ぶ</span></button>
       <button type="button" id="view-toggle" class="btn view-toggle" hidden>月表示</button>
       <!-- 1日表示のときだけ:その日の生徒全員のメモ -->
       <button type="button" id="day-memos" class="btn" aria-label="この日の生徒メモ" hidden>📝<span class="btn-label"> メモ</span></button>
@@ -344,6 +347,21 @@
       <button type="button" class="btn btn-primary" data-close>閉じる</button>
     </div>
     <div id="day-memos-body"></div>
+  </dialog>
+
+  <!-- 月を選んで移動(2026-12-04) -->
+  <dialog id="month-picker" class="sheet sheet-small">
+    <div class="sheet-head">
+      <h2 tabindex="-1">月を選んで移動</h2>
+      <button type="button" class="btn" data-close>閉じる</button>
+    </div>
+    <div class="mp-year">
+      <button type="button" id="mp-prev-year" class="btn" aria-label="前の年">◀</button>
+      <strong id="mp-year-label">2026年</strong>
+      <button type="button" id="mp-next-year" class="btn" aria-label="次の年">▶</button>
+    </div>
+    <div id="mp-months" class="mp-months"></div>
+    <button type="button" id="mp-this-month" class="btn mp-today">今月へ</button>
   </dialog>
 
   <dialog id="summary-dialog" class="sheet">

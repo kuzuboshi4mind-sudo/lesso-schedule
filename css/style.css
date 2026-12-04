@@ -1519,3 +1519,18 @@ body.offline .calendar-scroll { border-top: 4px solid var(--tentative); }
 .slot-details > summary::before { content: "▸"; color: var(--muted); }
 .slot-details[open] > summary::before { content: "▾"; }
 .slot-details[open] > summary { margin-bottom: 8px; }
+
+/* 月を選んで移動(2026-12-04) */
+.month-title { cursor: pointer; border-radius: 8px; }
+.month-title::after { content: " ▾"; font-size: 0.7em; color: var(--muted); }
+.month-title:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mp-year { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px 0 12px; }
+.mp-year strong { font-size: 1.3rem; min-width: 5em; text-align: center; font-variant-numeric: tabular-nums; }
+.mp-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mp-month { min-height: 52px; font-size: 1.05rem; justify-content: center; }
+.mp-month.is-today { border-color: var(--accent); border-width: 2px; }
+.mp-month.is-current { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
+.mp-today { width: 100%; margin-top: 12px; }
+@media (max-width: 600px), (max-height: 500px) {
+  .pick-month-btn { display: none; }   /* スマホはボタンが入りきらないので、月の名前をタップして開く */
+}
